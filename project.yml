@@ -1,0 +1,27 @@
+name: PriorityMail
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: 17.0
+targets:
+  PriorityMail:
+    type: application
+    platform: iOS
+    deploymentTarget: 17.0
+    sources:
+      - path: Sources/PriorityMail
+    settings:
+      base:
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+        SWIFT_VERSION: 5.0
+        DEVELOPMENT_TEAM: "" # Set by user in Xcode
+        CODE_SIGN_STYLE: Automatic
+  PriorityMailTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: 17.0
+    sources: [Tests/PriorityMailTests]
+    dependencies:
+      - target: PriorityMail
